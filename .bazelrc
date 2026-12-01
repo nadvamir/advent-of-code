@@ -1,0 +1,3 @@
+# Show test errors clearly and keep builds clean.
+test --test_output=errors
+common --enable_bzlmod

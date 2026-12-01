@@ -1,0 +1,10 @@
+module(
+    name = "advent_of_code",
+    version = "0.1.0",
+)
+
+quoll = use_extension("//tools/quoll:repository.bzl", "quoll_toolchain")
+quoll.local(
+    path = "../esolang/.build/toolchain",
+)
+use_repo(quoll, "quoll_toolchain")

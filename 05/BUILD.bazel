@@ -1,0 +1,3 @@
+load("//tools/quoll:aoc.bzl", "aoc_day")
+
+aoc_day()

@@ -1,0 +1,5 @@
+load("//tools/quoll:defs.bzl", "quoll_fmt_binary")
+
+quoll_fmt_binary(
+    name = "fmt",
+)

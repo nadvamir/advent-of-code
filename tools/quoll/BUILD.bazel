@@ -1,0 +1,5 @@
+exports_files([
+    "aoc.bzl",
+    "defs.bzl",
+    "repository.bzl",
+])
