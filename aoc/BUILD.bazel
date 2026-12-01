@@ -1,14 +1,8 @@
-load("//tools/quoll:defs.bzl", "quoll_fmt_test", "quoll_library")
+load("//tools/quoll:defs.bzl", "quoll_library")
 
 package(default_visibility = ["//visibility:public"])
 
 quoll_library(
     name = "aoc",
     srcs = ["aoc.ql"],
-)
-
-quoll_fmt_test(
-    name = "fmt_test",
-    srcs = ["aoc.ql"],
-    size = "small",
 )

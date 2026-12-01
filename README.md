@@ -6,36 +6,35 @@ Bazel-managed repository for solving Advent of Code puzzles in [Quoll](../esolan
 
 - `01/` .. `25/` — One package per day:
   - `data.in` — Puzzle input shared by both parts
-  - `sample.in` — Sample input pasted verbatim from the problem statement (any `*.in` file in the folder is automatically exposed to Bazel runfiles)
-  - `part1.ql` — Part 1 solution and `expect(...)` test against `sample.in`
-  - `part2.ql` — Part 2 solution and `expect(...)` test against `sample.in`
-  - `BUILD.bazel` — Declares `p1`, `p2`, `p1_test`, `p2_test`, and `fmt_test` via `aoc_day()`
+  - `sample.in` — Sample input pasted verbatim from the problem statement (any `*.in` file in the folder is automatically included in Bazel runfiles)
+  - `part1.ql` — Part 1 solution (runs sample `expect(...)` checks before solving `data.in`)
+  - `part2.ql` — Part 2 solution (runs sample `expect(...)` checks before solving `data.in`)
+  - `BUILD.bazel` — Declares `p1` and `p2` via `aoc_day()`
 - `aoc/` — Shared helper module:
   - `aoc.sample(input)` — reads `sample.in` beside `input` (or `aoc.sample(input, "sample2.in")` for additional sample files)
   - `aoc.run(input, solve)` — reads `data.in`, times `solve`, prints the answer to stdout, and prints elapsed microseconds to stderr
-- `tools/quoll/` — Bzlmod toolchain pin (`@quoll_toolchain`) and Bazel rules (`quoll_library`, `quoll_binary`, `quoll_test`, `quoll_fmt_test`, `aoc_day`)
+- `tools/quoll/` — Bzlmod toolchain pin (`@quoll_toolchain`) and Bazel rules (`quoll_library`, `quoll_binary`, `aoc_day`)
 
 ## Commands
 
-Run a day's part (runs the `expect(...)` sample checks first; if they pass, solves `data.in` and prints the answer):
+Run a day's part (runs the `expect(...)` sample checks in `main`; if they pass, solves `data.in` and prints the answer):
 
 ```sh
 bazel run //01:p1
 bazel run //01:p2
 ```
 
-Run tests and formatting checks:
+Other useful commands:
 
 ```sh
-bazel test //01:all      # run p1_test, p2_test, fmt_test for day 01
-bazel test //...         # run all days and shared library tests
+bazel build //...        # compile all days and shared library
 bazel run //:fmt         # format all .ql files in place with `quoll fmt`
 ```
 
 ## Solving a Day
 
 1. Paste the example input verbatim into `DD/sample.in` and your puzzle input into `DD/data.in`.
-2. Update `parse`, `solve`, and the expected sample result in `DD/part1.ql`.
+2. Update `parse`, `solve`, and the `expect(...)` check in `DD/part1.ql`.
 3. Run `bazel run //DD:p1`. If any `expect(...)` fails, it prints the mismatch and exits without printing an answer. Once all pass, it solves `DD/data.in` and prints your answer.
 4. Repeat for `DD/part2.ql` and `bazel run //DD:p2`.
 
